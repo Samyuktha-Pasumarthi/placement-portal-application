@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Company Dashboard</h2>
+    <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+</div>
+
+<a href="/create-drive" class="btn btn-success mb-4">
+    Create Drive
+</a>
+
+<!-- Upcoming Drives -->
+<div class="card shadow p-4 mb-4">
+    <h4 class="fw-bold">Upcoming Drives</h4>
+
+    {% for drive in upcoming_drives %}
+    <div class="card p-3 mt-3">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+                <h5 class="mb-0">{{ drive.job_title }}</h5>
+                <small class="text-muted">{{ drive.location }}</small>
+            </div>
+
+            <div class="d-flex gap-2">
+
+                <a href="/company/view-details/{{ drive.id }}"
+                   class="btn btn-info btn-sm">
+                    View Details
+                </a>
+
+               
+                <a href="/company/mark-complete/{{ drive.id }}"
+                   class="btn btn-warning btn-sm">
+                    Mark Complete
+                </a>
+
+                <a href="/company/close-drive/{{ drive.id }}"
+                   class="btn btn-danger btn-sm">
+                    Remove drive
+                </a>
+                
+
+            </div>
+
+        </div>
+
+    </div>
+    {% endfor %}
+
+    {% if upcoming_drives|length == 0 %}
+        <p class="text-muted mt-3">No upcoming drives</p>
+    {% endif %}
+</div>
+
+<!-- Closed Drives -->
+<div class="card shadow p-4">
+    <h4 class="fw-bold">Closed Drives</h4>
+
+    {% for drive in closed_drives %}
+    <div class="card p-3 mt-3">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+                <h5 class="mb-0">{{ drive.job_title }}</h5>
+                <small class="text-muted">{{ drive.location }}</small>
+            </div>
+
+            <div>
+                <span class="badge bg-dark">Completed</span>
+                <a href="/company/view-details/{{ drive.id }}"
+                   class="btn btn-secondary btn-sm ms-2">
+                    View
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+    {% endfor %}
+
+    {% if closed_drives|length == 0 %}
+        <p class="text-muted mt-3">No closed drives</p>
+    {% endif %}
+</div>
+
+{% endblock %}

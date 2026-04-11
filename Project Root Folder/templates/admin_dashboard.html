@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2 class="fw-bold text-dark">Admin Dashboard</h2>
+
+    <a href="/logout" class="btn btn-danger btn-sm">
+        Logout
+    </a>
+
+</div>
+<form method="GET" class="mb-4">
+
+    <div class="input-group">
+
+        <input type="text" name="search"
+               class="form-control"
+               placeholder="Search students or companies..."
+               value="{{ search }}">
+
+        <button class="btn btn-dark">
+            Search
+        </button>
+
+
+
+    </div>
+
+</form>
+<div class="row text-center g-4">
+
+    <div class="col-md-3">
+        <div class="card text-white bg-primary shadow-lg border-0 rounded-4 p-4">
+            <h3 class="fw-bold">{{ students }}</h3>
+            <p class="mb-0">Students</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-success shadow-lg border-0 rounded-4 p-4">
+            <h3 class="fw-bold">{{ companies }}</h3>
+            <p class="mb-0">Companies</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-warning shadow-lg border-0 rounded-4 p-4">
+            <h3 class="fw-bold">{{ drives }}</h3>
+            <p class="mb-0">Drives</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-danger shadow-lg border-0 rounded-4 p-4">
+            <h3 class="fw-bold">{{ applications }}</h3>
+            <p class="mb-0">Applications</p>
+        </div>
+    </div>
+
+<a href="/admin/companies" class="btn btn-dark">Manage Companies</a>
+
+
+<hr class="my-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+
+
+    <h4 class="mb-4 fw-bold">Registered Companies</h4>
+
+    <div class="row g-3">
+
+    {% for company in approvedcompanies %}
+<div class="card border-1 shadow-sm rounded-4 p-3">
+
+    <div class="d-flex justify-content-between align-items-center">
+
+        <h5 class="fw-bold mb-0">{{ company.username }}</h5>
+
+        <div class="d-flex align-items-center gap-2">
+
+
+            <a href="/admin/blacklist/{{ company.id }}"
+               class="btn btn-danger btn-sm">
+                Blacklist
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+    {% endfor %}
+
+</div>
+</div>
+
+
+<hr class="my-5">
+
+<div class="card shadow-lg border-0 rounded-4 p-4">
+
+    <h4 class="mb-4 fw-bold">Registered Students</h4>
+
+    <div class="row g-3">
+
+        {% for student in students_list %}
+        <div class="card border-1 shadow-sm rounded-4 p-3">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <!-- Student Name -->
+                <h5 class="fw-bold mb-0">{{ student.username }}</h5>
+
+                <!-- Blacklist Button -->
+                <a href="/admin/blacklist-student/{{ student.id }}"
+                   class="btn btn-danger btn-sm">
+                    Blacklist
+                </a>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+
+
+<div class="card shadow-lg border-0 rounded-4 p-4">
+
+    <h4 class="mb-4 fw-bold">Registered Drives</h4>
+
+    <div class="row g-3">
+
+        {% for drive in pending_drives %}
+
+            <div class="card border-1 shadow-sm rounded-4 p-3">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <!-- Left: Drive Info -->
+                    <div class = "flex-grow-1 text-start">
+                        <h5 class="fw-bold mb-0">{{ drive.job_title }}</h5>
+                        <small class="text-muted">{{ drive.company.username }}</small>
+                    </div>
+                    
+                    
+                    
+
+                    <!-- Right: Buttons -->
+                    <div class="d-flex align-items-center gap-2">
+
+                        {% if drive.is_approved == False %}
+
+                        <a href="/admin/approve-drive/{{ drive.id }}"
+                           class="btn btn-success btn-sm">
+                            Approve
+                        </a>
+
+                        <a href="/admin/reject-drive/{{ drive.id }}"
+                           class="btn btn-danger btn-sm">
+                            Reject
+                        </a>
+
+                        <a href="/drive/{{ drive.id }}" class="btn btn-info btn-sm">
+                        View Details
+                    </a>
+
+                    {% elif drive.is_approved and drive.is_completed == False %}
+                    <!-- AFTER APPROVAL -->
+                    <a href="/admin/mark-complete/{{ drive.id }}"
+                       class="btn btn-warning btn-sm">
+                        Mark as Complete
+                    </a>
+
+                    <a href="/drive/{{ drive.id }}" class="btn btn-info btn-sm">
+                        View Details
+                    </a>
+
+                    {% else %}
+                    <!-- COMPLETED -->
+                    <span class="badge bg-secondary">Completed</span>
+                    <a href="/drive/{{ drive.id }}" class="btn btn-info btn-sm">
+                        View Details
+                    </a>
+
+                {% endif %}
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+</div>
+
+
+
+<hr class="my-5">
+
+<div class="card shadow-lg border-0 rounded-4 p-4">
+
+    <h4 class="mb-4 fw-bold">Student Applications</h4>
+
+    {% if applications_list|length == 0 %}
+        <p class="text-muted">No applications found</p>
+    {% else %}
+
+        {% for app in applications_list %}
+        <div class="card border-1 shadow-sm rounded-4 p-3 mb-2">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <!-- Left: Student + Drive -->
+                <div class = "flex-grow-1 text-start">
+                    <h6 class="fw-bold mb-0">{{ app.name }}</h6>
+                    <small class="text-muted d-block">
+                        {{ app.drive_name }}
+                    </small>
+                </div>
+
+                <!-- Right: Button -->
+                <a href="/company/application/{{ app.id }}"
+                   class="btn btn-info btn-sm">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    {% endif %}
+
+</div>
+
+</div>
+
+
+
+{% endblock %}

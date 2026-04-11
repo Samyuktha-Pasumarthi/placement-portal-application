@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<body style="margin: 0;">
+  <div class="d-flex justify-content-center align-items-center"
+       style="height: 100vh; width: 100vw; background: linear-gradient(to top, #7db0fe, #ffffff);">
+
+    <div class="text-center">
+
+        <h1 class="fw-bold mb-3">Welcome to Placement Portal</h1>
+
+        <p class="text-muted mb-4">
+            A platform connecting students, companies, and administrators for seamless placements.
+        </p>
+
+        <div class="d-flex justify-content-center gap-3">
+
+            <a href="/login" class="btn btn-dark px-4">
+                Login
+            </a>
+
+            <a href="/register" class="btn btn-outline-dark px-4">
+                Register
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+</body>
+
+{% endblock %}

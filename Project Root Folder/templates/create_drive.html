@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow p-4">
+    {% if role == 'company' %}
+        <h3>Create Drive</h3>
+    {% else %}
+        <h3>Drive Details</h3>
+    {% endif %}
+
+    <form method="POST">
+
+    <div class="mb-3">
+        <label>Job Title</label>
+
+        {% if role == 'admin' or role == 'student' %}
+            <p class="form-control">{{ drive.job_title }}</p>
+        {% else %}
+            <input type="text" name="job_title" class="form-control" required>
+        {% endif %}
+
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+
+        {% if role == 'admin' or role == 'student' %}
+            <p class="form-control">{{ drive.description }}</p>
+        {% else %}
+            <textarea name="description" class="form-control" required></textarea>
+        {% endif %}
+
+    </div>
+
+    <div class="mb-3">
+        <label>Salary</label>
+
+        {% if role == 'admin' or role == 'student' %}
+            <p class="form-control">{{ drive.salary }}</p>
+        {% else %}
+            <input type="number" name="salary" class="form-control">
+        {% endif %}
+
+    </div>
+
+    <div class="mb-3">
+        <label>Location</label>
+
+        {% if role == 'admin' or role == 'student' %}
+            <p class="form-control">{{ drive.location }}</p>
+        {% else %}
+            <input type="text" name="location" class="form-control">
+        {% endif %}
+
+    </div>
+
+    {% if role == 'company' %}
+        <button class="btn btn-success">Submit</button>
+    {% endif %}
+
+    <hr>
+
+{% if session['role'] == 'student' %}
+
+    {% if applied %}
+    <span class="badge bg-success">Applied</span>
+    {% else %}
+    <a href="/apply/{{ drive.id }}" class="btn btn-success">
+        Apply
+    </a>
+    {% endif %}
+
+    <a href="/student/company/{{ drive.company_id }}" class="btn btn-secondary">
+        Go Back
+    </a>
+
+{% else %}
+
+    <a href="/admin" class="btn btn-secondary">
+        Back
+    </a>
+
+{% endif %}
+
+</form>
+</div>
+
+{% endblock %}

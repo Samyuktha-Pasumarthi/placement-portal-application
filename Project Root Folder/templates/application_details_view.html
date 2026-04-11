@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow-lg border-0 rounded-4 p-4">
+
+    <h3 class="fw-bold mb-3">{{ app.name }}</h3>
+
+    <p><strong>Drive:</strong> {{ app.drive_name }}</p>
+    <p><strong>Department:</strong> {{ app.department }}</p>
+    <p><strong>CGPA:</strong> {{ app.cgpa }}</p>
+    <p><strong>Email:</strong> {{ app.email }}</p>
+    <p><strong>Contact:</strong> {{ app.contact }}</p>
+
+    <hr>
+
+    <!-- STATUS -->
+    <p>
+        <strong>Status:</strong>
+        <span class="badge 
+            {% if app.status == 'Applied' %}bg-primary
+            {% elif app.status == 'Shortlisted' %}bg-success
+            {% else %}bg-danger
+            {% endif %}
+        ">
+            {{ app.status }}
+        </span>
+    </p>
+
+    <!-- ACTION BUTTONS -->
+    {% if role == 'company' and app.status == 'Applied' %}
+    <div class="d-flex gap-2">
+
+        <a href="/application/shortlist/{{ app.id }}"
+        class="btn btn-success">
+            Shortlist
+        </a>
+
+        <a href="/application/reject/{{ app.id }}"
+        class="btn btn-danger">
+            Reject
+        </a>
+
+    </div>
+    {% endif %}
+
+    <hr>
+
+    <!-- RESUME -->
+    {% if app.student.resume %}
+    <a href="/{{ app.student.resume }}" target="_blank"
+       class="btn btn-outline-primary">
+        View Resume
+    </a>
+    {% endif %}
+
+    <br><br>
+
+    {% if role == 'admin' %}
+        <a href="/admin" class="btn btn-secondary">Back</a>
+    {% else %}
+        <a href="javascript:history.back()" class="btn btn-secondary">Back</a>
+    {% endif %}
+
+</div>
+
+{% endblock %}

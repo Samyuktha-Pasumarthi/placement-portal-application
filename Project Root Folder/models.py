@@ -8,7 +8,13 @@ class User(db.Model):
     username = db.Column(db.String(100), unique = True, nullable = False)
     password = db.Column(db.String(200), nullable = False)
     role = db.Column(db.String(20), nullable = False)
+    email = db.Column(db.String(100))
+    contact = db.Column(db.String(20))
+    resume = db.Column(db.String(200))  
 
+    is_approved = db.Column(db.Boolean,default = False)
+    is_active = db.Column(db.Boolean,  default = True)
+    
     applications = db.relationship('Application', backref = 'student', lazy = True)
     drives_posted = db.relationship('Drive', backref = 'company', lazy=True)
 
@@ -21,6 +27,9 @@ class Drive(db.Model):
     salary = db.Column(db.Integer)
     location = db.Column(db.String(100))
 
+    is_approved = db.Column(db.Boolean, default = False)
+    is_completed = db.Column(db.Boolean, default=False)
+    
     company_id = db.Column(
         db.Integer,
         db.ForeignKey('user.id')
@@ -30,10 +39,24 @@ class Drive(db.Model):
 
 class Application(db.Model):
     __tablename__ = 'application'
-    id = db.Column(db.Integer, primary_key = True)
+
+    id = db.Column(db.Integer, primary_key=True)
+
     student_id = db.Column(db.Integer, db.ForeignKey('user.id'))
     drive_id = db.Column(db.Integer, db.ForeignKey('drive.id'))
-    status = db.Column(db.String(50),default = "Applied")
+
+    name = db.Column(db.String(100))
+    department = db.Column(db.String(100))
+    contact = db.Column(db.String(20))
+    email = db.Column(db.String(100))
+    cgpa = db.Column(db.Float)
+    drive_name = db.Column(db.String(100))
+
+    status = db.Column(db.String(50), default="Applied")
+
+    __table_args__ = (
+        db.UniqueConstraint('student_id', 'drive_id', name='unique_application'),
+    )
 
 class Placement(db.Model):
     __tablename__ = 'placement'

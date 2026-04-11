@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow-lg border-0 rounded-4 p-4">
+
+    <h3 class="fw-bold mb-4">Edit Profile</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <!-- Username -->
+        <div class="mb-3">
+            <label class="fw-semibold">Name</label>
+            <input type="text" name="username" class="form-control"
+                   value="{{ student.username }}" required>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label class="fw-semibold">Email</label>
+            <input type="email" name="email" class="form-control"
+                   value="{{ student.email }}">
+        </div>
+
+        <!-- Contact -->
+        <div class="mb-3">
+            <label class="fw-semibold">Contact Number</label>
+            <input type="text" name="contact" class="form-control"
+                   value="{{ student.contact }}">
+        </div>
+
+        <!-- Resume Upload -->
+        <div class="mb-3">
+            <label class="fw-semibold">Upload Resume (PDF only)</label>
+            <input type="file" name="resume" class="form-control">
+        </div>
+
+        <!-- View Resume -->
+        {% if student.resume %}
+        <div class="mb-3">
+            <a href="/{{ student.resume }}" target="_blank"
+               class="btn btn-outline-primary btn-sm">
+                View Current Resume
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- Buttons -->
+        <div class="d-flex gap-2">
+
+            <button type="submit" class="btn btn-success">
+                Save Changes
+            </button>
+
+            <a href="/student" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

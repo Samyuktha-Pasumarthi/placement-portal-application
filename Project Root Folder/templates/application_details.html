@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>{{ drive.job_title }}</h2>
+
+<p><strong>Company:</strong> {{ drive.company_name }}</p>
+<p><strong>Location:</strong> {{ drive.location }}</p>
+<p><strong>Salary:</strong> {{ drive.salary }}</p>
+
+<hr>
+
+<h4>Total Applications: {{ applications|length }}</h4>
+
+<hr>
+
+<h4 class="mt-4 fw-bold">Applicants</h4>
+
+{% if applications|length == 0 %}
+    <p class="text-muted">No applications yet</p>
+{% else %}
+
+    {% for app in applications %}
+    <div class="card shadow-sm border-0 rounded-3 p-3 mt-3">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <!-- LEFT: Name -->
+            <div>
+                <h6 class="fw-bold mb-0">{{ app.name }}</h6>
+            </div>
+
+            <!-- RIGHT: Button -->
+            <div>
+                <a href="/company/application/{{ app.id }}"
+                   class="btn btn-info btn-sm">
+                    View Details
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+    {% endfor %}
+
+{% endif %}
+
+<a href="/company" class="btn btn-secondary mt-3">Back</a>
+
+{% endblock %}

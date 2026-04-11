@@ -1,0 +1,104 @@
+openapi: 3.0.0
+info:
+  title: Placement Portal API
+  version: 1.0.0
+  description: API documentation for Placement Portal system
+
+paths:
+
+  /login:
+    post:
+      summary: User login
+      description: Authenticate user and start session
+
+  /register:
+    post:
+      summary: Register new user
+
+  /logout:
+    get:
+      summary: Logout user
+
+  /student:
+    get:
+      summary: Student dashboard
+
+  /student/company/{id}:
+    get:
+      summary: View company details
+
+  /apply/{drive_id}:
+    post:
+      summary: Apply for a drive
+
+  /student/history:
+    get:
+      summary: View student application history
+
+  /student/edit-profile:
+    post:
+      summary: Edit student profile
+
+  /company:
+    get:
+      summary: Company dashboard
+
+  /create-drive:
+    post:
+      summary: Create new drive
+
+  /company/view-details/{id}:
+    get:
+      summary: View drive applications
+
+  /company/application/{id}:
+    get:
+      summary: View application details
+
+  /application/shortlist/{id}:
+    get:
+      summary: Shortlist candidate
+
+  /application/reject/{id}:
+    get:
+      summary: Reject candidate
+
+  /admin:
+    get:
+      summary: Admin dashboard
+
+  /admin/companies:
+    get:
+      summary: Manage companies
+
+  /admin/approve/{id}:
+    get:
+      summary: Approve company
+
+  /admin/reject/{id}:
+    get:
+      summary: Reject company
+
+  /admin/blacklist/{id}:
+    get:
+      summary: Blacklist company
+
+  /admin/blacklist-student/{id}:
+    get:
+      summary: Blacklist student
+
+  /admin/approve-drive/{id}:
+    get:
+      summary: Approve drive
+
+  /admin/reject-drive/{id}:
+    get:
+      summary: Reject drive
+
+  /admin/mark-complete/{id}:
+    get:
+      summary: Mark drive as completed
+
+  /drive/{id}:
+    get:
+      summary: View drive details

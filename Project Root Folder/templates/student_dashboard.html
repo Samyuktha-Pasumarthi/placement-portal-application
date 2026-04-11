@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2 class="fw-bold">Student Dashboard</h2>
+
+    <div class="d-flex gap-2">
+
+        <a href="/student/edit-profile" class="btn btn-outline-primary btn-sm">
+            Edit Profile
+        </a>
+
+        <a href="/student/history" class="btn btn-outline-dark btn-sm">
+            History
+        </a>
+
+        <a href="/logout" class="btn btn-danger btn-sm">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ORGANIZATIONS SECTION -->
+<div class="card shadow-lg border-0 rounded-4 p-4">
+
+    <h4 class="fw-bold mb-4">Organizations</h4>
+
+    <div class="row g-3">
+
+        {% for company in approved_companies %}
+        <div class="card border-1 shadow-sm rounded-4 p-3">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <!-- LEFT: COMPANY INFO -->
+                <div class="flex-grow-1 text-start">
+                    <h5 class="fw-bold mb-0">{{ company.username }}</h5>
+                    <small class="text-muted">
+                        Approved Company
+                    </small>
+                </div>
+
+                <!-- RIGHT: BUTTON -->
+                <div>
+                    <a href="/student/company/{{ company.id }}"
+                       class="btn btn-primary btn-sm">
+                        View Details
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- EMPTY STATE -->
+    {% if approved_companies|length == 0 %}
+        <p class="text-muted mt-3">No companies available</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- COMPANY NAME -->
+<h4 class="fw-bold mb-3">{{ company.username }}</h4>
+
+<!-- MAIN CARD -->
+<div class="card shadow-lg border-0 rounded-4 p-4">
+
+    <!-- OVERVIEW -->
+    <h5 class="fw-bold">Overview</h5>
+    <p class="text-muted">
+        Through the application of innovation and our contextual knowledge,
+        we give associates the opportunity to deliver transformative outcomes
+        that benefit society at large and prove that anything is possible.
+    </p>
+
+    <hr>
+
+    <!-- CURRENT DRIVES -->
+    <h5 class="fw-bold">Current Drives</h5>
+
+    <div class="mt-3">
+
+        {% for drive in drives %}
+        <div class="card border-1 shadow-sm rounded-3 p-3 mb-3">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <!-- LEFT -->
+                <div>
+                    <h6 class="fw-bold mb-0">{{ drive.job_title }}</h6>
+                    <small class="text-muted">
+                        {{ drive.location }} | ₹{{ drive.salary }}
+                    </small>
+                </div>
+
+                <!-- RIGHT -->
+                <div>
+                    <a href="/drive/{{ drive.id }}"
+                       class="btn btn-primary btn-sm">
+                        View Details
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+        {% if drives|length == 0 %}
+            <p class="text-muted mt-2">No current drives</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+<!-- BACK BUTTON -->
+<a href="/student" class="btn btn-secondary mt-3">
+    Back
+</a>
+
+{% endblock %}
